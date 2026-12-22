@@ -264,7 +264,7 @@
 
   var ORDER = ["smash", "classic", "lowcarb", "fried", "grilled", "appetizer", "torta", "meals", "kari", "ticko", "juice", "smoothie", "milkshake", "soda", "soft", "matcha", "frappe", "avocado", "mixfruit", "salad", "dessert", "breakfast"];
 
-  /* الأصناف اللي تظهر في «الأكثر مبيعاً». قابلة للتعديل من مكان واحد. */
+  /* الأصناف اللي تظهر في «مميز». قابلة للتعديل من مكان واحد. */
   var TOP = [
     "تشيزي سماش — D",
     "أولد سكول — D",
@@ -445,7 +445,7 @@
       '<section>' + bannerHtml() + '</section>' +
       '<div class="sec-head"><h2>' + IC.menu + ' منيو بابا برجر</h2><a class="more" href="#/menu">عرض الكل</a></div>' +
       '<div class="cats-row">' + offersCircle() + MENU.cats.map(catCircle).join("") + '</div>' +
-      '<div class="sec-head"><h2>' + IC.star + ' الأكثر مبيعاً</h2><a class="more" href="#/menu">المنيو</a></div>' +
+      '<div class="sec-head"><h2>' + IC.star + ' مميز</h2><a class="more" href="#/menu">المنيو</a></div>' +
       '<div class="best-row">' + tops.map(bestCard).join("") + '</div>' +
       '<div class="sec-head" style="margin-top:24px"><h2>كل الأصناف</h2></div>' +
       '<div class="menu-grid">' + grid + '</div>' +
