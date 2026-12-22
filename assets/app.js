@@ -12,12 +12,268 @@
     { id: "60m", name: "بابا برجر — 60M", addr: "60M، قسم قنا، قنا 83721", hours: "يومياً من 12 الظهر إلى 3 ص" }
   ];
 
-  var FALLBACK = { cats: [], items: [] };
+  var FALLBACK = {
+    cats: [
+      { id: "smash", label: "سماش برجر" },
+      { id: "classic", label: "ساندوتشات برجر" },
+      { id: "lowcarb", label: "لوكارب" },
+      { id: "fried", label: "فرايد تشيكن" },
+      { id: "grilled", label: "جريلد تشيكن" },
+      { id: "appetizer", label: "أبتايزر" },
+      { id: "torta", label: "تورتا" },
+      { id: "meals", label: "ميلز" },
+      { id: "kari", label: "كاري كاري" },
+      { id: "ticko", label: "تيكو تيكو" },
+      { id: "juice", label: "فريش جوس" },
+      { id: "smoothie", label: "سموذي" },
+      { id: "milkshake", label: "ميلك شيك" },
+      { id: "soda", label: "صودا" },
+      { id: "soft", label: "سوفت درينك" },
+      { id: "matcha", label: "ماتشا" },
+      { id: "frappe", label: "فرابيه" },
+      { id: "avocado", label: "أفوكادو" },
+      { id: "mixfruit", label: "ميكس فروت" },
+      { id: "salad", label: "فروت سلاد" },
+      { id: "dessert", label: "حلويات" },
+      { id: "breakfast", label: "فطار" }
+    ],
+    items: [
+      { c: "smash", n: "تشيزي سماش — S", p: 150 },
+      { c: "smash", n: "تشيزي سماش — D", p: 250 },
+      { c: "smash", n: "تشيزي سماش — T", p: 270 },
+      { c: "smash", n: "ماش سماش — S", p: 175 },
+      { c: "smash", n: "ماش سماش — D", p: 245 },
+      { c: "smash", n: "ماش سماش — T", p: 285 },
+      { c: "smash", n: "بيكون سماش — S", p: 168 },
+      { c: "smash", n: "بيكون سماش — D", p: 245 },
+      { c: "smash", n: "بيكون سماش — T", p: 285 },
+      { c: "smash", n: "هالبينو سماش — S", p: 170 },
+      { c: "smash", n: "هالبينو سماش — D", p: 247 },
+      { c: "smash", n: "هالبينو سماش — T", p: 288 },
+      { c: "smash", n: "بسطرمة سماش — S", p: 175 },
+      { c: "smash", n: "بسطرمة سماش — D", p: 250 },
+      { c: "smash", n: "بسطرمة سماش — T", p: 290 },
+      { c: "classic", n: "أولد سكول — S", p: 185 },
+      { c: "classic", n: "أولد سكول — D", p: 205 },
+      { c: "classic", n: "أولد سكول — T", p: 245 },
+      { c: "classic", n: "ماتشو ناتشو — S", p: 145 },
+      { c: "classic", n: "ماتشو ناتشو — D", p: 220 },
+      { c: "classic", n: "ماتشو ناتشو — T", p: 260 },
+      { c: "classic", n: "بولونيزا — S", p: 150 },
+      { c: "classic", n: "بولونيزا — D", p: 230 },
+      { c: "classic", n: "بولونيزا — T", p: 265 },
+      { c: "classic", n: "بيكون — S", p: 160 },
+      { c: "classic", n: "بيكون — D", p: 240 },
+      { c: "classic", n: "بيكون — T", p: 285 },
+      { c: "classic", n: "مارشملو — S", p: 165 },
+      { c: "classic", n: "مارشملو — D", p: 240 },
+      { c: "classic", n: "مارشملو — T", p: 280 },
+      { c: "classic", n: "شيك شاك — S", p: 170 },
+      { c: "classic", n: "شيك شاك — D", p: 245 },
+      { c: "classic", n: "شيك شاك — T", p: 285 },
+      { c: "classic", n: "أون فاير (حار) — S", p: 180 },
+      { c: "classic", n: "أون فاير (حار) — D", p: 250 },
+      { c: "classic", n: "أون فاير (حار) — T", p: 290 },
+      { c: "classic", n: "باز — S", p: 170 },
+      { c: "classic", n: "باز — D", p: 240 },
+      { c: "classic", n: "باز — T", p: 285 },
+      { c: "classic", n: "بريك فاست — S", p: 155 },
+      { c: "classic", n: "بريك فاست — D", p: 235 },
+      { c: "classic", n: "بريك فاست — T", p: 280 },
+      { c: "classic", n: "كيري بيري — S", p: 160 },
+      { c: "classic", n: "كيري بيري — D", p: 245 },
+      { c: "classic", n: "كيري بيري — T", p: 285 },
+      { c: "classic", n: "دوجي — S", p: 160 },
+      { c: "classic", n: "دوجي — D", p: 245 },
+      { c: "classic", n: "دوجي — T", p: 280 },
+      { c: "classic", n: "بلوبيزا — S", p: 170 },
+      { c: "classic", n: "بلوبيزا — D", p: 250 },
+      { c: "classic", n: "بلوبيزا — T", p: 290 },
+      { c: "classic", n: "ماك اند تشيز — S", p: 160 },
+      { c: "classic", n: "ماك اند تشيز — D", p: 245 },
+      { c: "classic", n: "ماك اند تشيز — T", p: 285 },
+      { c: "lowcarb", n: "لوكارب (بدون خبز)", p: 230 },
+      { c: "fried", n: "يامي — S", p: 135 },
+      { c: "fried", n: "يامي — D", p: 225 },
+      { c: "fried", n: "مكسيكو — S", p: 165 },
+      { c: "fried", n: "مكسيكو — D", p: 245 },
+      { c: "fried", n: "هافانا — S", p: 165 },
+      { c: "fried", n: "هافانا — D", p: 245 },
+      { c: "fried", n: "كرانش — S", p: 175 },
+      { c: "fried", n: "كرانش — D", p: 250 },
+      { c: "fried", n: "ديب ماش — S", p: 165 },
+      { c: "fried", n: "ديب ماش — D", p: 245 },
+      { c: "fried", n: "توسكانا — S", p: 160 },
+      { c: "fried", n: "توسكانا — D", p: 245 },
+      { c: "fried", n: "تشيلي بينو — S", p: 170 },
+      { c: "fried", n: "تشيلي بينو — D", p: 250 },
+      { c: "fried", n: "ديبس تشيكس — S", p: 165 },
+      { c: "fried", n: "ديبس تشيكس — D", p: 245 },
+      { c: "appetizer", n: "بطاطس — S", p: 35 },
+      { c: "appetizer", n: "بطاطس — L", p: 50 },
+      { c: "appetizer", n: "فرايز بولوجنيز — S", p: 90 },
+      { c: "appetizer", n: "فرايز بولوجنيز — L", p: 120 },
+      { c: "appetizer", n: "فرايز بايتس — S", p: 100 },
+      { c: "appetizer", n: "فرايز بايتس — L", p: 150 },
+      { c: "appetizer", n: "تشيز بيكون فرايز — S", p: 100 },
+      { c: "appetizer", n: "تشيز بيكون فرايز — L", p: 125 },
+      { c: "appetizer", n: "تشيز تشيكن فرايز — S", p: 100 },
+      { c: "appetizer", n: "تشيز تشيكن فرايز — L", p: 135 },
+      { c: "appetizer", n: "فرايز شروومز — S", p: 105 },
+      { c: "appetizer", n: "فرايز شروومز — L", p: 145 },
+      { c: "appetizer", n: "فاهيتا فرايز — S", p: 105 },
+      { c: "appetizer", n: "فاهيتا فرايز — L", p: 140 },
+      { c: "appetizer", n: "دوج فرايز — S", p: 105 },
+      { c: "appetizer", n: "دوج فرايز — L", p: 140 },
+      { c: "appetizer", n: "تشيز ستيكس", p: 85 },
+      { c: "appetizer", n: "بابا بوكس", p: 85 },
+      { c: "torta", n: "تورتا برجر", p: 130 },
+      { c: "torta", n: "تورتا فرايد تشيكن", p: 95 },
+      { c: "torta", n: "تورتا جريلد تشيكن", p: 95 },
+      { c: "meals", n: "تشيكن ميل (٣ قطع)", p: 225 },
+      { c: "meals", n: "تشيكن ميل (٥ قطع)", p: 290 },
+      { c: "meals", n: "باشا باستا", p: 150 },
+      { c: "meals", n: "ماما ميا", p: 200 },
+      { c: "kari", n: "كاري كاك ٤ قطع", p: 215 },
+      { c: "kari", n: "كاري كاك ٦ قطع", p: 260 },
+      { c: "ticko", n: "تيكو كاك", p: 155 },
+      { c: "ticko", n: "تيكو سماش", p: 160 },
+      { c: "juice", n: "ليمون", p: 60 },
+      { c: "juice", n: "ليمون نعناع", p: 65 },
+      { c: "juice", n: "موز", p: 65 },
+      { c: "juice", n: "موز حليب", p: 75 },
+      { c: "juice", n: "جوافة", p: 65 },
+      { c: "juice", n: "جوافة حليب", p: 75 },
+      { c: "juice", n: "مانجو", p: 75 },
+      { c: "juice", n: "فراولة", p: 75 },
+      { c: "juice", n: "كوكتيل", p: 70 },
+      { c: "juice", n: "كوكتيل حليب", p: 80 },
+      { c: "juice", n: "برتقان", p: 70 },
+      { c: "juice", n: "بطيخ", p: 70 },
+      { c: "juice", n: "مانجو ونعناع", p: 80 },
+      { c: "juice", n: "أناناس", p: 85 },
+      { c: "juice", n: "كيوي", p: 95 },
+      { c: "juice", n: "زبادي عسل", p: 60 },
+      { c: "juice", n: "زبادي عصير فاكهة", p: 80 },
+      { c: "smoothie", n: "سموذي فروت", p: 85 },
+      { c: "smoothie", n: "سموذي باشون فروت", p: 95 },
+      { c: "smoothie", n: "بطيخ نعناع", p: 85 },
+      { c: "smoothie", n: "كيوي نعناع", p: 95 },
+      { c: "smoothie", n: "مانجو نعناع", p: 90 },
+      { c: "smoothie", n: "فراولة نعناع", p: 90 },
+      { c: "smoothie", n: "مانجو جوز هند", p: 95 },
+      { c: "smoothie", n: "مانجو وخوخ", p: 95 },
+      { c: "smoothie", n: "سموذي زبادي فروت", p: 110 },
+      { c: "milkshake", n: "ميلك شيك فانيليا", p: 80 },
+      { c: "milkshake", n: "ميلك شيك بلوبيري", p: 90 },
+      { c: "milkshake", n: "ميلك شيك شوكولاتة", p: 80 },
+      { c: "milkshake", n: "ميلك شيك فراولة", p: 95 },
+      { c: "milkshake", n: "ميلك شيك موكا", p: 90 },
+      { c: "milkshake", n: "ميلك شيك مانجو", p: 95 },
+      { c: "milkshake", n: "ميلك شيك كراميل", p: 85 },
+      { c: "milkshake", n: "ميلك شيك كيك أوي", p: 110 },
+      { c: "milkshake", n: "ميلك شيك جوز كراميل", p: 90 },
+      { c: "milkshake", n: "ميلك شيك فستق", p: 110 },
+      { c: "milkshake", n: "ميلك شيك أوريو براونيز", p: 120 },
+      { c: "milkshake", n: "ميلك شيك أوريو", p: 90 },
+      { c: "milkshake", n: "ميلك شيك ليمون نعناع", p: 90 },
+      { c: "soda", n: "موهيتو كلاسيك", p: 75 },
+      { c: "soda", n: "موهيتو فروت", p: 85 },
+      { c: "soda", n: "بينا كولادا", p: 90 },
+      { c: "soda", n: "شيري كولا", p: 80 },
+      { c: "soda", n: "صن شاين", p: 80 },
+      { c: "soda", n: "صن رايز", p: 80 },
+      { c: "soda", n: "صن بلو", p: 85 },
+      { c: "soda", n: "لاجونا", p: 100 },
+      { c: "soda", n: "مينياتورا", p: 95 },
+      { c: "soda", n: "رامبو بارادايس", p: 95 },
+      { c: "soda", n: "صن سيت", p: 95 },
+      { c: "soda", n: "كركديه شيري", p: 95 },
+      { c: "soda", n: "سانجريا", p: 250 },
+      { c: "soda", n: "طارح", p: 80 },
+      { c: "soft", n: "سوفت درينك", p: 40 },
+      { c: "soft", n: "في كولا", p: 50 },
+      { c: "soft", n: "مياه صغير", p: 20 },
+      { c: "soft", n: "عصير أطفل", p: 20 },
+      { c: "matcha", n: "آيس ماتشا كلاسيك", p: 90 },
+      { c: "matcha", n: "آيس ماتشا سبشيال", p: 110 },
+      { c: "matcha", n: "آيس ماتشا بستاشيو", p: 120 },
+      { c: "matcha", n: "آيس ماتشا فروت", p: 120 },
+      { c: "frappe", n: "فرابيه فانيليا", p: 80 },
+      { c: "frappe", n: "فرابيه فليفر", p: 85 },
+      { c: "frappe", n: "فرابيه موكا", p: 95 },
+      { c: "frappe", n: "فرابيتشينو", p: 95 },
+      { c: "frappe", n: "فرابيه بستاشيو", p: 110 },
+      { c: "frappe", n: "فرابيتشينو فليفر", p: 120 },
+      { c: "avocado", n: "أفوكادو كلاسيك", p: 110 },
+      { c: "avocado", n: "أفوكادو موز عسل", p: 125 },
+      { c: "avocado", n: "أفوكادو مانجو", p: 125 },
+      { c: "avocado", n: "أفوكادو فراولة", p: 125 },
+      { c: "avocado", n: "أفوكادو نوت ميكس", p: 130 },
+      { c: "avocado", n: "أفوكادو كيوي", p: 140 },
+      { c: "mixfruit", n: "ميكس فريش", p: 85 },
+      { c: "mixfruit", n: "بينك بارادايس", p: 85 },
+      { c: "mixfruit", n: "تروبيكال", p: 110 },
+      { c: "mixfruit", n: "رويال ميكس", p: 145 },
+      { c: "mixfruit", n: "آيس باور", p: 150 },
+      { c: "salad", n: "فروت سلاد", p: 85 },
+      { c: "salad", n: "فروت سلاد زبادي", p: 90 },
+      { c: "salad", n: "فروت سلاد آيس", p: 95 },
+      { c: "salad", n: "أفوكادو سلاد", p: 95 },
+      { c: "salad", n: "آيس كريم سلاد", p: 40 },
+      { c: "dessert", n: "كريم كلاسيك", p: 85 },
+      { c: "dessert", n: "كريم فيتوتشيني", p: 85 },
+      { c: "dessert", n: "كريم ميكس", p: 95 },
+      { c: "dessert", n: "كريم كاتاكيتو", p: 110 },
+      { c: "dessert", n: "تشيز كيك ليمون", p: 85 },
+      { c: "dessert", n: "تشيز كيك", p: 95 },
+      { c: "dessert", n: "تشيز كيك بستاشيو", p: 110 },
+      { c: "dessert", n: "مولتن كيك", p: 95 },
+      { c: "dessert", n: "مولتن كيك آيس كريم", p: 110 },
+      { c: "dessert", n: "مولتن كيك كراميل", p: 120 },
+      { c: "dessert", n: "تريليتشيز كلاسيك", p: 100 },
+      { c: "dessert", n: "تريليتشيز فراولة", p: 125 },
+      { c: "dessert", n: "تريليتشيز بستاشيو", p: 130 },
+      { c: "dessert", n: "وافل", p: 100 },
+      { c: "dessert", n: "وافل نوتيلا", p: 75 },
+      { c: "dessert", n: "سينابون كلاسيك", p: 95 },
+      { c: "dessert", n: "سينابون سينابول", p: 110 },
+      { c: "dessert", n: "سينابون نوتيلا", p: 125 },
+      { c: "dessert", n: "أم علي", p: 90 },
+      { c: "dessert", n: "كيكة العسل", p: 120 },
+      { c: "dessert", n: "كيكة اللوتس", p: 155 },
+      { c: "dessert", n: "شجرة المانجو", p: 75 },
+      { c: "dessert", n: "المانجو", p: 95 },
+      { c: "dessert", n: "تيراميسو", p: 90 },
+      { c: "dessert", n: "ميني بان كيك ١٢ قطعة", p: 90 },
+      { c: "dessert", n: "دولتشي", p: 100 },
+      { c: "breakfast", n: "ميكس تشيز", p: 85 },
+      { c: "breakfast", n: "فيتا تشيز", p: 85 },
+      { c: "breakfast", n: "تشيز أومليت", p: 95 },
+      { c: "breakfast", n: "أومليت بسطرمة", p: 100 },
+      { c: "breakfast", n: "كيري بسطرمة", p: 100 },
+      { c: "breakfast", n: "تركي", p: 100 },
+      { c: "breakfast", n: "سموك بيف", p: 100 },
+      { c: "breakfast", n: "تشيكن جريل", p: 135 },
+      { c: "breakfast", n: "تشيكن بانيه", p: 135 },
+      { c: "breakfast", n: "كرواسون سكلانس", p: 80 },
+      { c: "breakfast", n: "إضافة مشروب للفطار - قهوة/شاي", p: 30 },
+      { c: "breakfast", n: "إضافة مشروب للفطار - فرابيه", p: 45 }
+    ]
+  };
 
-  var ORDER = [];
+  var ORDER = ["smash", "classic", "lowcarb", "fried", "grilled", "appetizer", "torta", "meals", "kari", "ticko", "juice", "smoothie", "milkshake", "soda", "soft", "matcha", "frappe", "avocado", "mixfruit", "salad", "dessert", "breakfast"];
 
   /* الأصناف اللي تظهر في «الأكثر مبيعاً». قابلة للتعديل من مكان واحد. */
-  var TOP = [];
+  var TOP = [
+    "تشيزي سماش — D",
+    "أولد سكول — D",
+    "كرانش — D",
+    "تورتا برجر",
+    "تشيكن ميل (٣ قطع)",
+    "كاري كاك ٤ قطع",
+    "ميلك شيك أوريو"
+  ];
 
   var REPO = {};
 
@@ -28,15 +284,15 @@
   Object.keys(REPO).forEach(function (k) { REPO_NORM[normName(k)] = REPO[k]; });
 
   /* ---------- state ---------- */
-  var CACHE = "papa-pub-menu-v1";
+  var CACHE = "teta-pub-menu-v1";
   var MENU = { cats: FALLBACK.cats.slice(), items: FALLBACK.items.slice() };
   var PHOTOS = {};
   var activeCat = null;
   var query = "";
   var user = null;
-  try { user = JSON.parse(localStorage.getItem("papa-user") || "null"); } catch (e) { user = null; }
+  try { user = JSON.parse(localStorage.getItem("teta-user") || "null"); } catch (e) { user = null; }
   var branch = null;
-  try { branch = JSON.parse(localStorage.getItem("papa-branch") || "null"); } catch (e) { branch = null; }
+  try { branch = JSON.parse(localStorage.getItem("teta-branch") || "null"); } catch (e) { branch = null; }
 
   var view = document.getElementById("view");
   var topbar = document.getElementById("topbar");
@@ -185,22 +441,6 @@
   function renderHome() {
     var tops = TOP.map(findItem).filter(Boolean);
     var grid = MENU.items.map(dishCard).join("");
-    if (!MENU.items.length) {
-      return '' +
-        '<section>' + bannerHtml() + '</section>' +
-        '<div class="cats-row">' + offersCircle() + '</div>' +
-        '<div class="gate" style="margin-top:18px"><div class="gate-ico">' + IC.menu + '</div>' +
-          '<h2>منيو بابا برجر بينزل قريب</h2>' +
-          '<p>المطعم لسه ما نشرش منيو بأسعاره. أول ما يوصنا هتلاقي كل الأصناف والأسعار هنا. لحد ساعتها كلّمنا على 01050625036 أو ابعتلنا واتساب.</p>' +
-          '<a class="btn btn-solid" href="tel:+201050625036">كلم بابا برجر</a>' +
-          '<a class="btn btn-ghost" href="https://wa.me/201050625036" target="_blank" rel="noopener">واتساب</a>' +
-        '</div>' +
-        '<div class="facts" style="margin-top:18px">' +
-          '<div class="fact"><b>60M</b><span>قسم قنا، قنا 83721</span></div>' +
-          '<div class="fact"><b>12 الظهر – 3 الفجر</b><span>كل يوم</span></div>' +
-          '<div class="fact"><b>توصيل</b><span>لكل مناطق قنا</span></div>' +
-        '</div>';
-    }
     return '' +
       '<section>' + bannerHtml() + '</section>' +
       '<div class="sec-head"><h2>' + IC.menu + ' منيو بابا برجر</h2><a class="more" href="#/menu">عرض الكل</a></div>' +
@@ -225,7 +465,7 @@
     return '' +
       '<div class="sec-head" style="margin-top:6px"><h2>' + IC.menu + ' المنيو</h2><a class="more" href="#/">الرئيسية</a></div>' +
       '<div class="chips">' + chipsHtml(activeCat) + '</div>' +
-      '<div class="menu-grid" aria-live="polite">' + (list.length ? list.map(dishCard).join("") : '<div class="gate"><div class="gate-ico">' + IC.menu + '</div><h2>المنيو بينزل قريب</h2><p>منيو بابا برجر وأسعاره هيتنشروا هنا أول ما المطعم يبعتهالنا. لحد ساعتها كلمنا أو ابعتلنا على واتساب.</p><a class="btn btn-solid" href="tel:+201050625036">كلم بابا برجر</a></div>') + '</div>' +
+      '<div class="menu-grid" aria-live="polite">' + (list.length ? list.map(dishCard).join("") : '<p class="empty">مفيش أصناف في القسم ده دلوقتي.</p>') + '</div>' +
       '<p class="note">الصور توضيحية للأصناف وليست صورًا فعلية من المطعم.</p>';
   }
 
@@ -293,8 +533,7 @@
         '<h3>التوصيل</h3>' +
         '<p>التوصيل لكل مناطق قنا — كلّم المطعم على 01050625036 واتفق معاه على مكانك.</p>' +
         '<h3>مكاننا</h3>' +
-        '<p>60M، قسم قنا، قنا 83721 — على شارع الستين.</p>' +
-        '<a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent("Papa Burger 60M Qena") + '" target="_blank" rel="noopener">افتح في خرائط جوجل</a>' +
+        '<div class="map-embed"><iframe src="https://maps.google.com/maps?q=' + REST.lat + ',' + REST.lon + '&amp;z=16&amp;hl=ar&amp;output=embed" title="خريطة موقع بابا برجر" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
       '</div>';
   }
 
@@ -303,7 +542,7 @@
       '<div class="prose">' +
         '<h3>الطلبات</h3><p>الطلب بيتسجل عند الكاشير أول ما تبعت النموذج، والمطعم بيكلمك على الرقم اللي كتبته لو محتاج يعدّل حاجة.</p>' +
         '<h3>الأسعار</h3><p>الأسعار بالجنيه المصري وبتتأكد مع المطعم قبل التحضير. المطعم من حقه يعدّل السعر أو يوقف صنف، والسعر المعروض وقت الطلب هو المعتمد.</p>' +
-        '<h3>التوصيل</h3><p>التوصيل لكل مناطق قنا، وبيتحدد مع المطعم حسب المنطقة. الطلب بيطلع بعد تأكيد المطعم على السعر والتوصيل.</p>' +
+        '<h3>التوصيل</h3><p>التوصيل ' + RATE + ' ج.م لكل كيلو بالمسافة المستقيمة من الفرع، وبيتأكد مع الكاشير حسب المكان. الطلب بيطلع بعد تأكيد المطعم على السعر والتوصيل.</p>' +
         '<h3>الصور</h3><p>صور الأصناف توضيحية، والصور الفعلية بتتحدّث من إدارة المطعم.</p>' +
         '<h3>الحساب</h3><p>تسجيل الدخول على الموقع بيحفظ رقم الموبايل على جهازك عشان تشوف عروضك، من غير رسالة تحقق.</p>' +
         '<h3>الخصوصية</h3><p>بنستخدم اسمك ورقمك ومكانك لتوصيل الطلب بس. مفيش بيانات بتتباع لأي جهة تانية.</p>' +
@@ -378,7 +617,7 @@
     var remember = document.getElementById("lgRemember");
     user = { phone: raw };
     try {
-      if (!remember || remember.checked) localStorage.setItem("papa-user", JSON.stringify(user));
+      if (!remember || remember.checked) localStorage.setItem("teta-user", JSON.stringify(user));
     } catch (e) {}
     paintTabs("login");
     location.hash = "#/offers";
@@ -386,7 +625,7 @@
 
   function logout() {
     user = null;
-    try { localStorage.removeItem("papa-user"); } catch (e) {}
+    try { localStorage.removeItem("teta-user"); } catch (e) {}
     paintTabs(location.hash.replace(/^#\/?/, "").split("/")[0] || "");
     toast("تم تسجيل الخروج");
     if (location.hash.indexOf("offers") > -1 || location.hash.indexOf("login") > -1) route();
@@ -427,7 +666,7 @@
   });
 
   /* ---------- cart ---------- */
-  var KEY = "papa-cart-v2";
+  var KEY = "teta-cart-v2";
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { cart = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
@@ -469,8 +708,7 @@
       });
     }
     document.getElementById("cartTotal").textContent = money(cartTotal());
-    var ccN = cartCount(); var ccEl = document.getElementById("cartCount");
-    ccEl.textContent = String(ccN); ccEl.style.display = ccN ? "" : "none";
+    document.getElementById("cartCount").textContent = String(cartCount());
     refreshSend();
   }
 
@@ -515,7 +753,7 @@
   }
   function pickBranch(id) {
     branch = BRANCHES.filter(function (b) { return b.id === id; })[0] || null;
-    try { localStorage.setItem("papa-branch", JSON.stringify(branch)); } catch (e) {}
+    try { localStorage.setItem("teta-branch", JSON.stringify(branch)); } catch (e) {}
     document.getElementById("locName").textContent = branch ? branch.name : "اختر الموقع...";
     paintBranches();
     closePanels();
