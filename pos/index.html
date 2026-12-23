@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>كاشير بابا برجر</title>
+<link rel="icon" href="../brand/teta-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pos.css?v=4">
+</head>
+<body>
+<header class="top">
+  <h1>كاشير بابا برجر</h1>
+  <span id="sync" class="pill" role="status">...</span>
+  <button id="ordersBtn" type="button" hidden>الطلبات</button>
+  <button id="logoutBtn" type="button" hidden>خروج</button>
+  <a href="manager.html">المدير</a>
+</header>
+
+<noscript><p class="wrap err">الكاشير محتاج JavaScript.</p></noscript>
+
+<main id="login" hidden>
+  <section class="panel">
+    <h2>دخول الكاشير</h2>
+    <form id="loginForm" autocomplete="off">
+      <label for="pin">الرقم السري للكاشير</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
+            <p id="loginMsg" class="err" role="alert"></p>
+      <button class="btn full" type="submit">دخول</button>
+    </form>
+    <form id="pairForm" hidden autocomplete="off">
+      <h2>ربط الجهاز</h2>
+      <p class="note">الجهاز ده مش مربوط بالمطعم. المدير يطلّع كود ربط من صفحة المدير (تبويب الأجهزة) وإنت تكتبه هنا. الكود بيشتغل مرة واحدة ١٠ دقايق.</p>
+      <label for="pairCode">كود الربط</label>
+      <input id="pairCode" type="text" dir="ltr" autocomplete="off" maxlength="20">
+      <label for="pairName">اسم الجهاز (اختياري)</label>
+      <input id="pairName" type="text" maxlength="30" autocomplete="off">
+      <p id="pairMsg" class="err" role="alert"></p>
+      <button class="btn full" type="submit">ربط الجهاز</button>
+    </form>
+    <p class="note">الرقم بيتحقق منه السيرفر. المدير هو اللي بيحدده من صفحة المدير.</p>
+  </section>
+</main>
+
+<main id="app" hidden>
+  <input id="q" type="search" placeholder="ابحث عن صنف" aria-label="ابحث عن صنف" autocomplete="off">
+  <div id="chips" role="group" aria-label="الأقسام"></div>
+  <ul id="list" class="items"></ul>
+  <p id="empty" class="note" hidden>مفيش أصناف هنا.</p>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <button id="openCheckout" class="btn" type="button"><span id="cnt">السلة فاضية</span><span id="sum"></span></button>
+</div>
+
+<dialog id="co" aria-labelledby="coTitle">
+  <div class="dlg">
+    <h2 id="coTitle">إتمام الطلب</h2>
+    <div class="seg" role="group" aria-label="نوع الطلب">
+      <button type="button" class="chip" id="modeDel" aria-pressed="true">توصيل</button>
+      <button type="button" class="chip" id="modePick" aria-pressed="false">استلام من المحل</button>
+    </div>
+    <table class="sum" id="lines"></table>
+    <label for="cName">اسم العميل (اختياري)</label>
+    <input id="cName" type="text" maxlength="60" autocomplete="off">
+    <label for="cPhone">التليفون (اختياري)</label>
+    <input id="cPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off">
+    <section id="delBox">
+      <label>موقع العميل</label>
+      <p class="note warn">تحذير: زر الـGPS بيقيس مكان <b>الموبايل ده</b> (الكاشير أو السواق)، مش مكان عميل بعيد. للعميل البعيد: خليه يبعتلك موقعه والصقه تحت، أو ابعتله رابط المشاركة، أو اكتب المسافة، أو اختار عنوان محفوظ.</p>
+      <label for="locPaste">موقع العميل (الصق رابط خرائط جوجل أو الإحداثيات)</label>
+      <div class="row">
+        <input id="locPaste" type="text" dir="ltr" autocomplete="off" placeholder="26.1549,32.7168 أو رابط maps">
+        <button type="button" class="btn olive" id="locBtn">استخدم</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn alt" id="shareBtn">نسخ رابط ابعته للعميل</button>
+        <button type="button" class="btn alt" id="gpsBtn">📍 موقع الموبايل ده (GPS)</button>
+        <select id="savedSel" aria-label="عنوان محفوظ"><option value="">عنوان محفوظ...</option></select>
+      </div>
+      <p id="gpsMsg" class="note" role="status"></p>
+      <p class="note">اسم الشارع (لو اتحدد من إحداثيات) بيتجاب من OpenStreetMap وبيتبعتله الإحداثيات بس. تقدر تكتب العنوان بنفسك.</p>
+      <label for="addr">العنوان</label>
+      <textarea id="addr" maxlength="200"></textarea>
+      <label for="kmIn">المسافة بالكيلومتر</label>
+      <input id="kmIn" type="text" inputmode="decimal" autocomplete="off" placeholder="تتحسب من الـGPS أو اكتبها بنفسك">
+      <p id="kmSrc" class="note"></p>
+    </section>
+    <label for="note">ملاحظات (اختياري)</label>
+    <input id="note" type="text" maxlength="200" autocomplete="off">
+    <table class="sum" id="totals"></table>
+    <p id="coMsg" class="err" role="alert"></p>
+    <p id="coState" class="warn" role="alert" hidden></p>
+    <div class="row">
+      <button type="button" class="btn alt" id="coClose">رجوع للأصناف</button>
+      <button type="button" class="btn alt" id="clearCart">تفريغ السلة</button>
+      <button type="button" class="btn" id="saveOrder">تأكيد وحفظ الطلب</button>
+      <button type="button" class="btn olive" id="coCheck" hidden>افتح آخر الطلبات</button>
+      <button type="button" class="btn danger" id="coAbort" hidden>إلغاء المحاولة</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="rc" aria-labelledby="rcTitle">
+  <div class="dlg">
+    <h2 id="rcTitle">الإيصال</h2>
+    <p id="rcState" class="note" role="status"></p>
+    <div id="rcBody"></div>
+    <div class="row mt">
+      <button type="button" class="btn" id="printBtn">طباعة</button>
+      <button type="button" class="btn alt" id="copyBtn">نسخ النص</button>
+      <button type="button" class="btn alt" id="newBtn">طلب جديد</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="od" aria-labelledby="odTitle">
+  <div class="dlg">
+    <h2 id="odTitle">آخر الطلبات</h2>
+    <div id="odList"></div>
+    <div class="row"><button type="button" class="btn alt" id="odRefresh">تحديث</button><button type="button" class="btn" id="odClose">إغلاق</button></div>
+  </div>
+</dialog>
+
+<dialog id="lg" aria-labelledby="lgTitle">
+  <div class="dlg">
+    <h2 id="lgTitle">طلبات قديمة على الجهاز</h2>
+    <p class="note">النسخة القديمة من الكاشير كانت بتخزّن الطلبات اللي ماتبعتتش على الجهاز. في <b id="lgCount">0</b> منهم لسه هنا. مفيش حاجة هتتبعت أو تتمسح لوحدها. اختار لكل طلب: إرسال، أو نسخ نصه، أو حذفه.</p>
+    <div id="lgList"></div>
+    <div class="row"><button type="button" class="btn" id="lgClose">إغلاق (ابقاهم لبعدين)</button></div>
+  </div>
+</dialog>
+
+<div id="printArea" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="config.js?v=2"></script>
+<script src="core.js?v=2"></script>
+<script src="cashier.js?v=7"></script>
+</body>
+</html>
